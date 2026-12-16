@@ -1,0 +1,703 @@
+/* ============================================
+   DASHBOARD STYLES
+   ============================================ */
+
+/* Page entrance animation */
+@keyframes pageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-enter {
+    animation: pageSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ============================================
+   SIDEBAR ANIMATIONS
+   ============================================ */
+
+.sidebar-link {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+    transform: scaleY(0);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 0 2px 2px 0;
+}
+
+.sidebar-link:hover::before,
+.sidebar-link.active::before {
+    transform: scaleY(1);
+}
+
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateX(4px);
+}
+
+.sidebar-link.active {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+/* Sidebar stagger animation */
+@keyframes sidebarItemIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.sidebar-stagger > * {
+    opacity: 0;
+    animation: sidebarItemIn 0.4s ease forwards;
+}
+
+.sidebar-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.sidebar-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.sidebar-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.sidebar-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.sidebar-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.sidebar-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.sidebar-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.sidebar-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+.sidebar-stagger > *:nth-child(9) { animation-delay: 0.45s; }
+.sidebar-stagger > *:nth-child(10) { animation-delay: 0.5s; }
+.sidebar-stagger > *:nth-child(11) { animation-delay: 0.55s; }
+.sidebar-stagger > *:nth-child(12) { animation-delay: 0.6s; }
+.sidebar-stagger > *:nth-child(13) { animation-delay: 0.65s; }
+.sidebar-stagger > *:nth-child(14) { animation-delay: 0.7s; }
+
+/* ============================================
+   TABLE ANIMATIONS
+   ============================================ */
+
+table tbody tr {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+    transform: scale(1.005);
+}
+
+/* Table row stagger */
+@keyframes tableRowIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.table-row-animate {
+    opacity: 0;
+    animation: tableRowIn 0.4s ease forwards;
+}
+
+.table-row-animate:nth-child(1) { animation-delay: 0.05s; }
+.table-row-animate:nth-child(2) { animation-delay: 0.1s; }
+.table-row-animate:nth-child(3) { animation-delay: 0.15s; }
+.table-row-animate:nth-child(4) { animation-delay: 0.2s; }
+.table-row-animate:nth-child(5) { animation-delay: 0.25s; }
+.table-row-animate:nth-child(6) { animation-delay: 0.3s; }
+.table-row-animate:nth-child(7) { animation-delay: 0.35s; }
+.table-row-animate:nth-child(8) { animation-delay: 0.4s; }
+.table-row-animate:nth-child(9) { animation-delay: 0.45s; }
+.table-row-animate:nth-child(10) { animation-delay: 0.5s; }
+
+/* ============================================
+   MODAL ANIMATIONS
+   ============================================ */
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes modalOut {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+}
+
+@keyframes modalBackdropIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-enter {
+    animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.modal-exit {
+    animation: modalOut 0.3s ease forwards;
+}
+
+/* Modal content stagger */
+.modal-stagger > * {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+.modal-stagger > *:nth-child(1) { animation-delay: 0.1s; }
+.modal-stagger > *:nth-child(2) { animation-delay: 0.15s; }
+.modal-stagger > *:nth-child(3) { animation-delay: 0.2s; }
+.modal-stagger > *:nth-child(4) { animation-delay: 0.25s; }
+.modal-stagger > *:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   STATS CARD ANIMATIONS
+   ============================================ */
+
+@keyframes statCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.stat-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: statCardIn 0.5s ease forwards;
+    opacity: 0;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+/* Mini stat cards */
+@keyframes miniStatIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.mini-stat {
+    animation: miniStatIn 0.4s ease forwards;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.mini-stat:nth-child(1) { animation-delay: 0.5s; }
+.mini-stat:nth-child(2) { animation-delay: 0.55s; }
+.mini-stat:nth-child(3) { animation-delay: 0.6s; }
+.mini-stat:nth-child(4) { animation-delay: 0.65s; }
+.mini-stat:nth-child(5) { animation-delay: 0.7s; }
+.mini-stat:nth-child(6) { animation-delay: 0.75s; }
+.mini-stat:nth-child(7) { animation-delay: 0.8s; }
+
+.mini-stat:hover {
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+.dashboard-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.dashboard-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dashboard-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+/* ============================================
+   TOAST NOTIFICATIONS
+   ============================================ */
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes toastOut {
+    from {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%) scale(0.8);
+    }
+}
+
+.toast {
+    pointer-events: auto;
+}
+
+/* ============================================
+   FORM INPUT ANIMATIONS
+   ============================================ */
+
+input, textarea, select {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus, textarea:focus, select:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15);
+}
+
+/* ============================================
+   BUTTON ANIMATIONS
+   ============================================ */
+
+.btn-dashboard {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-dashboard::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-dashboard:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-dashboard:active {
+    transform: scale(0.95);
+}
+
+/* ============================================
+   ACTIVITY LOG ANIMATIONS
+   ============================================ */
+
+@keyframes activityIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.activity-item {
+    opacity: 0;
+    animation: activityIn 0.4s ease forwards;
+}
+
+.activity-item:nth-child(1) { animation-delay: 0.1s; }
+.activity-item:nth-child(2) { animation-delay: 0.15s; }
+.activity-item:nth-child(3) { animation-delay: 0.2s; }
+.activity-item:nth-child(4) { animation-delay: 0.25s; }
+.activity-item:nth-child(5) { animation-delay: 0.3s; }
+.activity-item:nth-child(6) { animation-delay: 0.35s; }
+.activity-item:nth-child(7) { animation-delay: 0.4s; }
+.activity-item:nth-child(8) { animation-delay: 0.45s; }
+
+/* ============================================
+   SEARCH INPUT ANIMATION
+   ============================================ */
+
+.search-input {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-input:focus {
+    width: 100%;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* ============================================
+   BADGE ANIMATIONS
+   ============================================ */
+
+@keyframes badgePop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.badge-animate {
+    animation: badgePop 0.3s ease;
+}
+
+/* ============================================
+   HEADER ANIMATIONS
+   ============================================ */
+
+@keyframes headerIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-animate {
+    animation: headerIn 0.4s ease;
+}
+
+/* ============================================
+   CONTENT PANEL ANIMATIONS
+   ============================================ */
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel-animate {
+    opacity: 0;
+    animation: panelIn 0.5s ease forwards;
+}
+
+.panel-animate:nth-child(1) { animation-delay: 0.2s; }
+.panel-animate:nth-child(2) { animation-delay: 0.3s; }
+
+/* ============================================
+   SUCCESS/ERROR MESSAGE ANIMATIONS
+   ============================================ */
+
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes messageSlideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+.message-animate {
+    animation: messageSlideIn 0.4s ease, messageSlideOut 0.4s ease 3s forwards;
+}
+
+/* ============================================
+   LOADING STATES
+   ============================================ */
+
+@keyframes skeletonPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite, skeletonPulse 1.5s infinite;
+}
+
+/* ============================================
+   PREFERS REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .stat-card,
+    .mini-stat,
+    .table-row-animate,
+    .activity-item,
+    .sidebar-stagger > * {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ============================================
+   GALLERY GRID STYLES
+   ============================================ */
+
+#editGalleryGrid .group:hover img {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+#editGalleryGrid [draggable="true"] {
+    transition: all 0.2s ease;
+}
+
+#editGalleryGrid [draggable="true"]:active {
+    cursor: grabbing;
+}
+
+#editGalleryGrid .ring-2 {
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+}
+
+/* ============================================
+   DASHBOARD RESPONSIVE STYLES
+   ============================================ */
+
+/* Table responsive wrapper */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    border-radius: 0.75rem;
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Mobile: 768px and below */
+@media (max-width: 768px) {
+    /* Stat cards 2-column on tablet */
+    .stat-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem;
+    }
+    
+    /* Table font size reduction */
+    table {
+        font-size: 0.8125rem;
+    }
+    
+    table th, table td {
+        padding: 0.625rem 0.75rem;
+        white-space: nowrap;
+    }
+    
+    /* Show first 2 columns, hide rest */
+    table th:nth-child(n+4),
+    table td:nth-child(n+4) {
+        display: none;
+    }
+    
+    /* Modal adjustments */
+    .modal-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0.75rem;
+        max-height: 90vh;
+        border-radius: 1rem;
+    }
+    
+    /* Sidebar mobile overlay */
+    #sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    #sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+    
+    /* Dashboard header mobile */
+    .dashboard-header {
+        padding: 1rem;
+    }
+    
+    /* Reduce card padding */
+    .card, .bg-dark-900, .bg-white {
+        padding: 1rem !important;
+    }
+    
+    /* Gallery grid mobile */
+    #editGalleryGrid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.5rem;
+    }
+}
+
+/* Small mobile: 480px and below */
+@media (max-width: 480px) {
+    /* Single column stat cards */
+    .stat-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Full width buttons on mobile */
+    .btn-full-mobile {
+        width: 100%;
+    }
+    
+    /* Stack form fields */
+    .form-row {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Gallery grid single column */
+    #editGalleryGrid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Reduce header height */
+    .dashboard-header h1 {
+        font-size: 1.125rem;
+    }
+}
+
+/* ============================================
+   SELECT DROPDOWN FIX - READABLE OPTIONS
+   ============================================ */
+
+select {
+    color: #fff;
+    background-color: #1e293b;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem;
+}
+
+select option {
+    background-color: #1e293b;
+    color: #fff;
+    padding: 0.5rem 1rem;
+}
+
+select option:hover,
+select option:focus,
+select option:active,
+select option:checked {
+    background-color: #334155;
+    color: #fff;
+}
+
+select option[value=""] {
+    color: #94a3b8;
+}
+
+/* Light theme select fix */
+[data-theme="light"] select {
+    color: #1e293b;
+    background-color: #f1f5f9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+}
+
+[data-theme="light"] select option {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+[data-theme="light"] select option:hover,
+[data-theme="light"] select option:checked {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
